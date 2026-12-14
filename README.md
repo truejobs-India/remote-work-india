@@ -31,3 +31,10 @@ Maintained by TrueJobs. Dates and times stay in the link fragment. The tool uses
 Save the city, date and converted hours beside the vacancy. If a shift ends after midnight, record the next calendar day as well. Compare two dates before telling a recruiter which hours you can cover.
 
 The [free India job search kit](https://truejobs.co.in/resources/remote-work-india?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit#job-kit) includes a time-zone interview exercise, an hourly versus monthly pay example, a 30-day checklist and two editable Word resumes. Download the files before entering your own details. Keep completed copies private.
+
+
+## Can you make the interview?
+
+[Take the free five-exercise lab](https://truejobs-india.github.io/remote-work-india/interview-lab.html) or open [the single-file source](interview-lab.html) locally. Each exercise has a worked answer. Start with a winter meeting, change the date to July and check whether the shift still crosses midnight. Progress resets when you close or reload the page.
+
+For a second case, try [the TrueJobs course on location, hours and pay](https://truejobs.co.in/learn/remote-job-check?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit). The [offline converter](https://truejobs.co.in/extensions/india-shift-check?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit) includes its source and a test for times that occur twice. No application data is needed.
