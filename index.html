@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-IN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remote shift planner for India | TrueJobs</title>
+<meta name="description" content="Convert remote working hours to India time and compare winter and summer schedules. Check overnight shifts and copy a link to your result.">
+<style>
+*{box-sizing:border-box}body{background:#f3f7fa;color:#112e48;font:17px/1.6 system-ui,sans-serif;margin:0}main{max-width:820px;margin:auto;padding:clamp(16px,5vw,48px)}header{color:#00644e;font-size:15px;font-weight:700;letter-spacing:.09em}h1{font-size:clamp(32px,6vw,54px);line-height:1.09;letter-spacing:-.04em;margin:18px 0}h2{font-size:23px;line-height:1.25}section{background:white;padding:clamp(16px,4vw,32px);border-radius:18px;border:1px solid #cedfe6;margin:24px 0}section h2{margin-top:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}label{font-size:15px;font-weight:650;min-width:0}input,select,button{width:100%;min-width:0;display:block;padding:12px;border:1px solid #91abb8;background:white;border-radius:9px;font:16px system-ui;color:inherit;margin-top:5px}button{background:#00634e;color:white;font-weight:650;width:auto;cursor:pointer}button:disabled{opacity:.5}output{display:block;margin-top:20px;background:#dcf7ef;color:#005441;padding:15px;border-radius:9px;font-weight:bold}a{color:#006452;font-weight:650;text-underline-offset:3px}li{margin-bottom:10px}footer{border-top:1px solid #bccecf;padding-top:20px}small{overflow-wrap:anywhere}
+</style>
+<main><header>TRUEJOBS &nbsp; / &nbsp; INDIA</header><h1>What time would I finish work in India?</h1>
+<p>Enter the hours in the job description. Use the city where the team sets its schedule, even if you live in another time zone.</p>
+<section id="shift"><h2>Convert a shift to IST</h2><noscript>Enable JavaScript for the calculator, or use the examples below.</noscript>
+<div class="grid"><label>Team location<select id="city"><option value="America/New_York">New York</option><option value="America/Chicago">Chicago</option><option value="America/Denver">Denver</option><option value="America/Los_Angeles">San Francisco</option><option value="America/Toronto">Toronto</option><option value="Europe/London">London</option><option value="Europe/Berlin">Berlin</option><option value="Asia/Dubai">Dubai</option><option value="Asia/Singapore">Singapore</option><option value="Australia/Sydney">Sydney</option><option value="UTC">UTC</option></select></label>
+<label>Team date<input id="day" type="date" min="2000-01-01" max="2099-12-31" required></label>
+<label>Start<input id="from" type="time" value="09:00" required></label><label>End<input id="to" type="time" value="17:00" required></label></div>
+<output id="out" aria-live="polite"></output><p>An end time earlier than the start means the next day.</p><button id="copy" disabled>Copy this shift link</button><small id="status" role="status"></small></section>
+<h2>Why the same job can end an hour later</h2>
+<p>A team in New York asks for a 9 am to 5 pm shift. On 15 January 2027 that means 7:30 pm to 3:30 am the next day in India. On 15 July the same shift runs from 6:30 pm to 2:30 am. US clocks move while Indian clocks stay fixed.</p>
+<p><a href="#shift:America/New_York,2027-01-15,09:00,17:00">Try January</a> &nbsp; · &nbsp; <a href="#shift:America/New_York,2027-07-15,09:00,17:00">Try July</a></p>
+<h2>Before you commit to a shift</h2><ol><li>Look for India in the employer’s hiring list. A team can work across Asia while hiring in only two countries.</li><li>Ask which meetings require attendance. Two hours of overlap from 9 to 11 am in New York is very different from covering the entire day.</li><li>Test a winter and a summer date. Choose UTC for a fixed UTC schedule. If your shift crosses midnight, check whether you can work on Saturday morning.</li></ol>
+<p>Try this in your reply. “I’m based in India. Are the core hours tied to your local clock all year, and which days require the full shift?”</p>
+<footer><a href="https://truejobs.co.in/remote-jobs/india?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=india_shortlist#recent-openings">Check recent remote jobs open to India on TrueJobs</a><p>Calculations run in your browser. Copied links include the city, date and hours.</p></footer></main>
+<script>
+'use strict';
+const [city,day,from,to,out,copy,note]=['city','day','from','to','out','copy','status'].map(id=>document.getElementById(id));
+const india=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+function resolve(fmt,wall){
+  function local(ms){
+    const p=Object.fromEntries(fmt.formatToParts(ms).map(v=>[v.type,v.value]));
+    return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);
+  }
+  const hits=new Set();
+  for(const probe of [wall-86400000,wall+86400000]){
+    const utc=wall-(local(probe)-probe);
+    if(local(utc)===wall)hits.add(utc);
+  }
+  return hits.size===1?[...hits][0]:null;
+}
+function calculate(){
+  copy.disabled=true;note.textContent='';
+  if(![day,from,to].every(x=>x.value && x.validity.valid)||from.value===to.value){out.textContent='Enter a date from 2000 to 2099 and two different times.';return;}
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:city.value,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const start=resolve(fmt,Date.parse(day.value+'T'+from.value+'Z'));
+  const end=resolve(fmt,Date.parse(day.value+'T'+to.value+'Z')+(to.value<from.value?86400000:0));
+  if(start===null||end===null){out.textContent='A clock change skips or repeats this time. Confirm the UTC time with the team.';return;}
+  out.textContent=india.format(start)+' – '+india.format(end)+' IST';copy.disabled=false;
+}
+function loadShift(){
+  const values=location.hash.slice(7).split(',');
+  if(location.hash.startsWith('#shift:')&&values.length===4&&Array.from(city.options).some(o=>o.value===values[0])){
+    [city.value,day.value,from.value,to.value]=values;document.getElementById('shift').scrollIntoView();
+  }else if(!day.value)day.value=new Intl.DateTimeFormat('sv-SE',{timeZone:city.value}).format(new Date());
+  calculate();
+}
+copy.onclick=async()=>{
+ const url=location.origin+location.pathname+'#shift:'+[city.value,day.value,from.value,to.value].join(',');
+ try{await navigator.clipboard.writeText(url);note.textContent='Link copied';}catch{note.textContent=url;}
+};
+window.addEventListener('hashchange',loadShift);document.querySelector('.grid').addEventListener('input',calculate);loadShift();
+</script></html>
