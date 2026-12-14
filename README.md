@@ -24,3 +24,10 @@ The planner uses the browser's Intl time zone data. It tests the offsets before 
 | 7 November 2027, 01:30–03:30 New York | Clock change warning |
 
 Maintained by TrueJobs. Dates and times stay in the link fragment. The tool uses no analytics or cookies of its own.
+
+
+## Use the shift in an application
+
+Save the city, date and converted hours beside the vacancy. If a shift ends after midnight, record the next calendar day as well. Compare two dates before telling a recruiter which hours you can cover.
+
+The [free India job search kit](https://truejobs.co.in/resources/remote-work-india?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit#job-kit) includes a time-zone interview exercise, an hourly versus monthly pay example, a 30-day checklist and two editable Word resumes. Download the files before entering your own details. Keep completed copies private.
