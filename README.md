@@ -38,3 +38,39 @@ The [free India job search kit](https://truejobs.co.in/resources/remote-work-ind
 [Take the free five-exercise lab](https://truejobs-india.github.io/remote-work-india/interview-lab.html) or open [the single-file source](interview-lab.html) locally. Each exercise has a worked answer. Start with a winter meeting, change the date to July and check whether the shift still crosses midnight. Progress resets when you close or reload the page.
 
 For a second case, try [the TrueJobs course on location, hours and pay](https://truejobs.co.in/learn/remote-job-check?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit). The [offline converter](https://truejobs.co.in/extensions/india-shift-check?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit) includes its source and a test for times that occur twice. No application data is needed.
+
+## Developer note · Why an IST overlap checker needs two dates
+
+A hiring team tells you that stand-up runs from 9 to 11 in New York. A fixed offset gives the wrong answer for part of the year. For anyone building a remote job board, here is a small regression test that catches that mistake.
+
+| New York date | Local meeting | Expected India time | Try it |
+| --- | --- | --- | --- |
+| 15 January 2027 | 09:00–11:00 | 19:30–21:30 | [Winter example](https://truejobs.co.in/guides/async-communication-and-time-zones#ist-hours:America/New_York,2027-01-15,09:00,11:00) |
+| 15 July 2027 | 09:00–11:00 | 18:30–20:30 | [Summer example](https://truejobs.co.in/guides/async-communication-and-time-zones#ist-hours:America/New_York,2027-07-15,09:00,11:00) |
+
+### Test the display separately from parsing
+
+These inputs are already instants in UTC. Run the snippet in Node or a browser console. It checks that each pair really does represent the same wall-clock hours in New York before comparing the India result.
+
+```js
+const localTime = (instant, timeZone) =>
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone, hourCycle: "h23", hour: "2-digit", minute: "2-digit"
+  }).format(new Date(instant))
+
+for (const [day, start, expected] of [
+  ["2027-01-15", 14, "19:30–21:30"],
+  ["2027-07-15", 13, "18:30–20:30"]
+]) {
+  const range = zone => [start, start + 2]
+    .map(hour => localTime(day + "T" + hour + ":00:00Z", zone))
+    .join("–")
+  if (range("America/New_York") !== "09:00–11:00" ||
+      range("Asia/Kolkata") !== expected) throw Error(day)
+  console.log(day, expected)
+}
+```
+
+For a form that accepts local time, first resolve the date and hour in the team's named time zone. Check that formatting the result back gives the original input. During a spring clock change a local time may be skipped. During an autumn change it may occur twice. Ask the organizer which occurrence they mean if the input is ambiguous.
+
+Include the day when displaying both ends. A Friday meeting can run into Saturday in India. When a vacancy mentions only “US overlap”, ask which time zone, which days and how long. [Watch the TrueJobs walkthrough](https://truejobs.co.in/learn/remote-work-from-india) for a worked example. Or [watch with English captions on YouTube](https://youtu.be/qFGMdEsp4s4).
