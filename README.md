@@ -33,6 +33,8 @@ Save the city, date and converted hours beside the vacancy. If a shift ends afte
 The [free India job search kit](https://truejobs.co.in/resources/remote-work-india?utm_source=github_readme&utm_medium=referral&utm_campaign=job_kit#job-kit) includes a time-zone interview exercise, an hourly versus monthly pay example, a 30-day checklist and two editable Word resumes. Download the files before entering your own details. Keep completed copies private.
 
 
+[Can you work from Pune and finish by 9 pm IST?](remote-india-shifts.md) Compare two support roles and reproduce the counts from 20 selected job notices with the included CSV and Python script.
+
 ## Can you make the interview?
 
 [Take the free five-exercise lab](https://truejobs-india.github.io/remote-work-india/interview-lab.html) or open [the single-file source](interview-lab.html) locally. Each exercise has a worked answer. Start with a winter meeting, change the date to July and check whether the shift still crosses midnight. Progress resets when you close or reload the page.
