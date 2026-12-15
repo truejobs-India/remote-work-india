@@ -2,6 +2,12 @@
 
 [Open the shift planner](https://truejobs-india.github.io/remote-work-india/) or download index.html and open it in a recent browser. There are no dependencies or build steps.
 
+## Will a weekly interview still fit when clocks change?
+
+[Run the planner in Google Colab](https://colab.research.google.com/github/truejobs-India/remote-work-india/blob/main/interview-time-planner.ipynb) · [Read the example in nbviewer](https://nbviewer.org/github/truejobs-India/remote-work-india/blob/main/interview-time-planner.ipynb) · [Download or inspect the notebook](interview-time-planner.ipynb)
+
+Enter the interviewer’s city, date, start time and duration. Compare up to 52 weeks against your hours in India. The example shows a Friday interview that moves past midnight the following week.
+
 ## Does a “US overlap” role fit your day?
 
 A vacancy asks for 9 am to 11 am Pacific time. Select San Francisco, set the team's date, and enter those times. On 15 January 2027, the answer is 10:30 pm to 12:30 am in India. On 15 July it is 9:30 pm to 11:30 pm. Ask whether that window is fixed or whether the team can rotate it. For a Friday meeting, check the Saturday boundary.
